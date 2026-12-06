@@ -125,18 +125,21 @@ initialise OCR does not answer it. Ask it once, after the installs, from the
 `ocr-team` line of the latest doctor output:
 
 - `ocr-team` default: OCR's stock team, which every `ocr init` writes. Ask
-  whether to cap reviews at two reviewers, one principal and one architect, where
-  a better-fitting lens is swapped in, never added. Tell the user what the cap
-  overrides, in this sentence: "The cap overrides OCR's auto-added security and
-  testing reviewers: a review gets two reviewers even on auth, API, data or
-  logic-heavy changes." Recommend the cap. Only on a yes, run
+  whether every review should run exactly two reviewers, one principal and one
+  architect: never fewer, so the discourse always has a second view to weigh,
+  and never more, with a better-fitting lens swapped in for one of the pair
+  rather than added. Tell the user what the two-reviewer team overrides, in this
+  sentence: "The two-reviewer team overrides OCR's auto-added security and
+  testing reviewers: every review gets exactly two reviewers, even on auth, API,
+  data or logic-heavy changes." Recommend it. Only on a yes, run
   `scripts/doctor.sh set-ocr-team`. It sets `default_team` in
   `.ocr/config.yaml` to one principal and one architect, with a comment stating
-  the cap.
+  the rule.
 - `ocr-team` custom: the repository already chose its own team. Ask whether to
-  replace it with the capped principal plus architect, with the same sentence;
-  recommend keeping it. Only on a yes, run `scripts/doctor.sh set-ocr-team --force`.
-- `ocr-team` ok: the cap is already set; ask nothing.
+  replace it with the two-reviewer principal plus architect, with the same
+  sentence; recommend keeping it. Only on a yes, run
+  `scripts/doctor.sh set-ocr-team --force`.
+- `ocr-team` ok: the two-reviewer team is already set; ask nothing.
 
 If an install fails, print the command for the user to run and carry on with
 the rest. Re-run `scripts/doctor.sh` at the end and show the result.

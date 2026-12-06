@@ -72,7 +72,7 @@ for (const ocr of backends) {
         .sort();
     const teamLine = (dir, cwd = dir) => run(dir, [], { cwd }).stdout.split("\n").find((l) => / ocr-team /.test(l)) ?? "";
 
-    test("stock team: check reports it as OCR's default and what the cap overrides; set-ocr-team replaces it", () => {
+    test("stock team: check reports it as OCR's default and what the two-reviewer team overrides; set-ocr-team replaces it", () => {
       const dir = repo();
       const line = teamLine(dir);
       assert.match(line, /^default /);

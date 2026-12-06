@@ -79,7 +79,9 @@ ocr-review-loop [pr] [--team <spec>] [--max-rounds N] [--no-final-suggestions] [
   forwarded to the review; it replaces the default team for this run.
   **Default: the project's default team** (`ocr team resolve`). The catalog's
   default, which `setup-aclarify-skills` writes, is one principal and one
-  architect, at most two reviewers.
+  architect: exactly two reviewers in every round, re-reviews included, so the
+  discourse always has a second view to weigh. A `--team` override names two as
+  well, swapping a lens in for one of the pair rather than adding a third.
 - `--max-rounds N` (optional): safety cap on review rounds. **Default: 5.** The
   loop never runs forever.
 - `--no-final-suggestions` (optional): stop at APPROVE; skip the final
