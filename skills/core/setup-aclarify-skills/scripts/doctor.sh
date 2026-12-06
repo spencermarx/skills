@@ -5,8 +5,8 @@
 #   doctor.sh install <tool>   install one tool (run only after the user agreed)
 #   doctor.sh init-ocr <ids>   run `ocr init` for the given comma-separated tool ids
 #   doctor.sh set-ocr-team [--force]
-#                              set OCR's default review team to principal 1 + architect 1, capped
-#                              at two reviewers (run only after the user agreed to the cap);
+#                              set OCR's default review team to principal 1 + architect 1, exactly
+#                              two reviewers (run only after the user agreed to that team);
 #                              exits 3 without changing anything when the team is custom,
 #                              unless --force (run only after the user agreed to replace it)
 #
@@ -39,7 +39,7 @@ OCR_CONFIG=".ocr/config.yaml"
 OCR_TEAM="architect:architect-1 principal:principal-1"   # the catalog default
 OCR_STOCK_TEAM="principal:principal-1 principal:principal-2 quality:quality-1 quality:quality-2"  # what `ocr init` writes
 OCR_TEAM_MARK="SWAP it in rather than adding a third"  # a phrase of the comment write_ocr_team writes
-OCR_CAP_OVERRIDES="The cap overrides OCR's auto-added security and testing reviewers: a review gets two reviewers even on auth, API, data or logic-heavy changes."
+OCR_TEAM_OVERRIDES="The two-reviewer team overrides OCR's auto-added security and testing reviewers: every review gets exactly two reviewers, even on auth, API, data or logic-heavy changes."
 BACKUP=""; NEW=""   # set_ocr_team's temp files, beside the config
 trap '[ -z "$NEW" ] || rm -f "$NEW" "$BACKUP"' EXIT
 
@@ -86,8 +86,8 @@ check_ocr() {
   if have ocr && [ -f "$OCR_CONFIG" ]; then
     load_team
     case "$TEAM_KIND" in
-      ok) report ok ocr-team "principal 1 + architect 1, at most two reviewers" ;;
-      default) report default ocr-team "OCR's stock team ($TEAM_LABEL); the catalog default is principal 1 + architect 1, at most two reviewers. $OCR_CAP_OVERRIDES" "scripts/doctor.sh set-ocr-team  (only if the user agrees to the cap)" ;;
+      ok) report ok ocr-team "principal 1 + architect 1, exactly two reviewers" ;;
+      default) report default ocr-team "OCR's stock team ($TEAM_LABEL); the catalog default is principal 1 + architect 1, exactly two reviewers. $OCR_TEAM_OVERRIDES" "scripts/doctor.sh set-ocr-team  (only if the user agrees to the two-reviewer team)" ;;
       *) report custom ocr-team "default team customised (${TEAM_LABEL}); left as is" "scripts/doctor.sh set-ocr-team --force  (only if the user wants it replaced)" ;;
     esac
   fi
